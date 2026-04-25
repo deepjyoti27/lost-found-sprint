@@ -1,3 +1,7 @@
+# Lost and found portal
+Live website:
+https://lost-found-sprint.vercel.app/
+A React + Vite based lost found portal for campus
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
