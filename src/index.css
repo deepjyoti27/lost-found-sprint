@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Pastel Pokemon Colors */
+  --bg-color: #fffaf0; /* Soft cream */
+  --primary-yellow: #fceea7; /* Pikachu Pastel Yellow */
+  --primary-blue: #a3daff; /* Squirtle Pastel Blue */
+  --primary-red: #ffaaa5; /* Charmander Pastel Red */
+  --primary-green: #a8e6cf; /* Bulbasaur Pastel Green */
+  
+  --text-main: #4a4a4a;
+  --text-muted: #8b8b8b;
+  --card-bg: #ffffff;
+  
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.12);
+  
+  --header-font: 'Fredoka', sans-serif;
+  --body-font: 'Nunito', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--body-font);
+  background-color: var(--bg-color);
+  background-image: radial-gradient(circle at 10% 20%, #fff7d6 0%, #fffaf0 90%);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Glass/Tech Panels -> Chunky Cartoon Panels */
+.glass-panel {
+  background: var(--card-bg);
+  border: 4px solid #fff;
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--header-font);
+  color: #333;
+  letter-spacing: 0.02em;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: #ffe066;
+  color: #5c4b00;
+  font-family: var(--header-font);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 0 #d9bc43, 0 8px 15px rgba(255, 224, 102, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 #d9bc43, 0 12px 20px rgba(255, 224, 102, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d9bc43;
+}
+
+.btn-outline {
+  background: white;
+  color: var(--text-main);
+  border: 3px solid #ffe066;
+  padding: 0.75rem 1.75rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--header-font);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.btn-outline:hover {
+  background: #fffdf5;
+  transform: translateY(-2px);
+}
+
+/* Inputs */
+.input-control {
+  width: 100%;
+  background: #f8f9fa;
+  border: 2px solid #e9ecef;
+  color: var(--text-main);
+  padding: 0.8rem 1.2rem;
+  border-radius: 16px;
+  outline: none;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.input-control:focus {
+  border-color: #ffe066;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.2);
+}
+
+/* Badges */
+.badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: var(--header-font);
+  letter-spacing: 0.05em;
+}
+
+.badge-lost {
+  background: var(--primary-red);
+  color: #8c1e16;
+}
+
+.badge-found {
+  background: var(--primary-green);
+  color: #1e5c41;
+}
+
+.badge-category {
+  background: #e9ecef;
+  color: var(--text-muted);
+}
+
+.badge-similarity {
+  background: var(--primary-blue);
+  color: #215c82;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: #ffe066;
+  border-radius: 6px;
+}
+
+/* Animations */
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-fade-in {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}

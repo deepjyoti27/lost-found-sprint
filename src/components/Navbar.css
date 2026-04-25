@@ -1,0 +1,86 @@
+.navbar {
+  margin: 1rem 2rem;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 1rem;
+  z-index: 100;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pokeball-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(to bottom, #ff5959 50%, white 50%);
+  border-radius: 50%;
+  border: 3px solid #333;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokeball-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #333;
+  transform: translateY(-50%);
+}
+
+.pokeball-center {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  border: 2px solid #333;
+  z-index: 2;
+}
+
+.brand-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 0;
+  color: #333;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  color: #333;
+  text-decoration: none;
+  font-family: var(--header-font);
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.nav-link:hover {
+  transform: scale(1.1);
+  color: var(--primary-yellow);
+}
+
+.nav-link.active {
+  color: var(--primary-yellow);
+  border-bottom: 2px solid var(--primary-yellow);
+}

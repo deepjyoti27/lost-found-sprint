@@ -1,0 +1,165 @@
+.match-notification-wrapper {
+  position: fixed;
+  bottom: -400px;
+  right: 20px;
+  z-index: 1000;
+  width: 380px;
+  transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.match-notification-wrapper.visible {
+  bottom: 20px;
+}
+
+.match-notification-card {
+  padding: 1.5rem;
+  background: rgba(20, 20, 25, 0.85); /* Slightly darker for elite hackathon feel */
+  border: 1px solid var(--primary-yellow);
+  box-shadow: 0 0 20px rgba(255, 203, 5, 0.3), inset 0 0 10px rgba(255, 203, 5, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.match-notification-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary-yellow), transparent);
+  animation: scanline 2s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary-yellow);
+  margin-bottom: 0.5rem;
+}
+
+.pulse-icon {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.notification-header h3 {
+  font-family: var(--header-font);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.notification-desc {
+  font-size: 0.9rem;
+  color: #ddd;
+  margin-bottom: 1rem;
+}
+
+.matches-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.match-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.match-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+  border-color: var(--primary-yellow);
+}
+
+.match-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.match-details {
+  flex: 1;
+}
+
+.match-details h4 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.match-details p {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.status-badge.lost {
+  background-color: rgba(240, 82, 82, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(240, 82, 82, 0.3);
+}
+
+.status-badge.found {
+  background-color: rgba(49, 196, 141, 0.2);
+  color: #86efac;
+  border: 1px solid rgba(49, 196, 141, 0.3);
+}
+
+.go-icon {
+  color: rgba(255, 255, 255, 0.3);
+  transition: color 0.2s;
+}
+
+.match-item:hover .go-icon {
+  color: var(--primary-yellow);
+}
+
+.more-matches {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #888;
+  font-style: italic;
+}
